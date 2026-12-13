@@ -1,0 +1,21 @@
+# Private wedding site: no search indexing or crawling.
+# Link-preview bots are allowed so shared links still show the title, text and image.
+
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: WhatsApp
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: Slackbot
+User-agent: Slack-ImgProxy
+User-agent: TelegramBot
+User-agent: Discordbot
+User-agent: Applebot
+User-agent: Pinterestbot
+User-agent: SkypeUriPreview
+User-agent: redditbot
+Disallow: /api/
+Allow: /
+
+User-agent: *
+Disallow: /

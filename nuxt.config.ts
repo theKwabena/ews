@@ -1,0 +1,46 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+// Absolute URLs are required by link-preview crawlers. Override with SITE_URL if the domain changes.
+const SITE = (process.env.SITE_URL || 'https://ews.ab-tt.com').replace(/\/$/, '')
+const TITLE = 'Emma & Suabi · 9 January 2027'
+const DESC = 'We are getting married! Saturday 9 January 2027 at Christ The King Parish, Sandema. See the story, plan your journey north and RSVP.'
+const IMG = SITE + '/og.jpg'
+export default defineNuxtConfig({
+  modules: ['nuxt-seo-utils'],
+  // nuxt-site-config: the one place the canonical URL and site name live. Everything else resolves absolute URLs from it.
+  site: { url: SITE, name: 'Emma & Suabi', description: DESC, defaultLocale: 'en' },
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: false },
+  vite: {
+    server: { allowedHosts: ['dev.ab-tt.com', 'ews.ab-tt.com'] }
+  },
+  // Server-render (and prerender) the page so link-preview crawlers get the OG tags. The WebGL loom is client-only.
+  ssr: true,
+  routeRules: {
+    '/': { prerender: true },
+    '/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow, noarchive' } }
+  },
+  css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    // set NUXT_ADMIN_KEY in .env to unlock /api/admin/rsvps?key=...
+    adminKey: ''
+  },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: '#f3edf9' }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400;500&family=Pinyon+Script&display=swap'
+        }
+      ]
+    }
+  }
+})
