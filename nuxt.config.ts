@@ -1,13 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 // Absolute URLs are required by link-preview crawlers. Override with SITE_URL if the domain changes.
 const SITE = (process.env.SITE_URL || 'https://ews.ab-tt.com').replace(/\/$/, '')
-const TITLE = 'Emma & Suabi · 9 January 2027'
-const DESC = 'We are getting married! Saturday 9 January 2027 at Christ The King Parish, Sandema. See the story, plan your journey north and RSVP.'
-const IMG = SITE + '/og.jpg'
+const DESC = 'Saturday 9 January 2027, Christ The King Parish, Sandema. Our story, the road north and RSVP.'
 export default defineNuxtConfig({
   modules: ['nuxt-seo-utils'],
   // nuxt-site-config: the one place the canonical URL and site name live. Everything else resolves absolute URLs from it.
-  site: { url: SITE, name: 'Emma & Suabi', description: DESC, defaultLocale: 'en' },
+  site: { url: SITE, name: 'Emma and Suabi', description: DESC, defaultLocale: 'en' },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   vite: {
@@ -16,8 +14,8 @@ export default defineNuxtConfig({
   // Server-render (and prerender) the page so link-preview crawlers get the OG tags. The WebGL loom is client-only.
   ssr: true,
   routeRules: {
-    '/': { prerender: true },
-    '/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow, noarchive' } }
+    // header only on the page itself: the share image and robots.txt must stay plain for preview bots
+    '/': { prerender: true, headers: { 'X-Robots-Tag': 'noindex, nofollow, noarchive' } }
   },
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
@@ -32,6 +30,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#f3edf9' }
       ],
       link: [
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
