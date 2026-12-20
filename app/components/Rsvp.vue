@@ -1,10 +1,10 @@
 <template>
-  <section id="rsvp" ref="root" class="block" data-scene="rsvp">
+  <section id="rsvp" ref="root" class="block" data-mood="paper">
     <div class="wrap">
       <header class="sec-head">
-        <p class="mono"><span>Will you be there?</span><i /></p>
-        <h2 class="split">Your <em>boarding pass</em> to Sandema</h2>
-        <p class="lead">Tell us where you're coming from and how you're getting here, so nobody is stranded and everybody has a seat or a ride buddy.</p>
+        <p class="mono"><span>The register</span><i /></p>
+        <h2 class="split">Will you <em>be there?</em></h2>
+        <p class="lead">This is the only part where we need you. Tell us where you're coming from and how you're getting here, so nobody is stranded and everybody has a seat or a ride buddy.</p>
       </header>
 
       <div ref="card" class="rsvp-card">
@@ -230,7 +230,6 @@ async function submit() {
     const r = await $fetch<{ ref: string; busStatus: string | null }>('/api/rsvp', { method: 'POST', body: payload() })
     result.value = r
     refresh()
-    loomBus.pluck?.(9)
     nextTick(() => gsap.from('.pass', { rotateX: -70, y: -40, opacity: 0, transformPerspective: 900, duration: 1.1, ease: 'back.out(1.4)' }))
   } catch (e: any) {
     if (e?.statusCode === 400 || e?.status === 400) error.value = e.statusMessage || e.data?.statusMessage || 'Please check your details.'

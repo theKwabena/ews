@@ -1,8 +1,10 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import { SplitText } from 'gsap/SplitText'
-import { Draggable } from 'gsap/Draggable'
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 
 export default defineNuxtPlugin(() => {
-  gsap.registerPlugin(ScrollTrigger, SplitText, Draggable)
+  gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, MotionPathPlugin)
+  ScrollTrigger.config({ ignoreMobileResize: true })
 })

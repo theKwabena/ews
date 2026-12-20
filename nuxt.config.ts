@@ -9,15 +9,34 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   vite: {
-    server: { allowedHosts: ['dev.ab-tt.com', 'ews.ab-tt.com'] }
+    server: { allowedHosts: ['dev.ab-tt.com', 'ews.ab-tt.com'] },
+    optimizeDeps: { include: ['gsap', 'gsap/ScrollTrigger', 'gsap/ScrollSmoother', 'gsap/SplitText', 'gsap/MotionPathPlugin', 'three'] },
+    plugins: [
+      {
+        // Dev only. Behind a CDN (dev.ab-tt.com is proxied by Cloudflare) the dev server's files must never be cached:
+        // Vite serves the same CSS URL as a stylesheet *and* as a JS module, and a cached copy of one breaks the other.
+        name: 'dev-no-cdn-cache',
+        apply: 'serve',
+        configureServer(server) {
+          server.middlewares.use((_req, res, next) => {
+            const set = res.setHeader.bind(res)
+            res.setHeader = ((k: string, v: any) => set(k, k.toLowerCase() === 'cache-control' ? 'no-store' : v)) as typeof res.setHeader
+            set('Cache-Control', 'no-store')
+            set('CDN-Cache-Control', 'no-store')
+            set('Cloudflare-CDN-Cache-Control', 'no-store')
+            next()
+          })
+        }
+      }
+    ]
   },
-  // Server-render (and prerender) the page so link-preview crawlers get the OG tags. The WebGL loom is client-only.
+  // Server-render (and prerender) the page so link-preview crawlers get the OG tags. The WebGL sky is client-only.
   ssr: true,
   routeRules: {
     // header only on the page itself: the share image and robots.txt must stay plain for preview bots
     '/': { prerender: true, headers: { 'X-Robots-Tag': 'noindex, nofollow, noarchive' } },
   },
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/experience.css'],
   runtimeConfig: {
     // set NUXT_ADMIN_KEY in .env to unlock /api/admin/rsvps?key=...
     adminKey: ''
@@ -37,7 +56,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400;500&family=Pinyon+Script&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400;500&family=Pinyon+Script&family=Caveat:wght@500;600&family=Homemade+Apple&display=swap'
         }
       ]
     }
