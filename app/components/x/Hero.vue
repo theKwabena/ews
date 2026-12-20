@@ -8,7 +8,7 @@
         <span ref="amp" class="xh-amp">&amp;</span>
         <span ref="n2" class="xh-n n2"><span v-for="(c, i) in wedding.couple[1]" :key="i" class="ch">{{ c }}</span></span>
       </h1>
-      <p class="xh-tag hh">are getting married. <em>We took the long way round.</em></p>
+      <p class="xh-tag hh">are getting married. <em>Here’s how it happened.</em></p>
       <dl class="xh-facts hh">
         <div><dt class="mono">When</dt><dd>{{ dateLabel }}</dd></div>
         <div><dt class="mono">Where</dt><dd>{{ wedding.venue.town }}, Upper East</dd></div>
