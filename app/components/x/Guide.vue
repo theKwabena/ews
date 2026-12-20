@@ -176,7 +176,7 @@ onMounted(() => {
     wake()
   }
   if (entered.value) start()
-  else { const stop = watch(entered, (v) => { if (v) { stop(); setTimeout(start, 2600) } }) }
+  else { const stop = watch(entered, (v) => { if (v) { stop(); setTimeout(start, 5600) /* after the opening names are written */ } }) }
 })
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf)

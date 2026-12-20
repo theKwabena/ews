@@ -3,12 +3,14 @@
  * Everything personal lives here. Replace the placeholders and the whole site updates.
  */
 export const wedding = {
-  bride: 'Emma',
-  groom: 'Suabi',
+  bride: 'Suabi',
+  groom: 'Emma',
   // display order on the site (Emma & Suabi)
   couple: ['Emma', 'Suabi'],
+  // as on the printed flyer: "The families of Abbey and Abakisi invite you…"
+  families: ['Abbey', 'Abakisi'],
   hashtag: '#EmmaAndSuabi', // placeholder
-  // Ghana is on GMT (UTC+0). Saturday 9 January 2027. Ceremony time is a placeholder.
+  // Ghana is on GMT (UTC+0). Saturday 9 January 2027, 10:00 AM (as on the flyer).
   date: '2027-01-09T10:00:00Z',
   yearMet: 2021,
   venue: {

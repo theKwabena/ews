@@ -13,7 +13,7 @@
               <span>{{ weekday }}</span><b>{{ day }}</b><span>{{ month }} {{ year }}</span>
             </div>
             <p class="inv-where">{{ wedding.venue.name }}<br /><span>{{ wedding.venue.town }}, {{ wedding.venue.region }}</span></p>
-            <p class="mono inv-time">Ceremony at {{ time }} GMT · placeholder</p>
+            <p class="mono inv-time">Ceremony at {{ time }}</p>
           </div>
           <div class="env-front" />
           <div ref="flap" class="env-flap"><span class="env-seal">E<i>&amp;</i>S</span></div>
@@ -43,6 +43,7 @@
             <div class="acts">
               <a class="btn solid" :href="wedding.venue.mapUrl" target="_blank" rel="noopener">Open in Maps</a>
               <button class="btn" @click="ics">Add to calendar</button>
+              <a class="btn" href="/media/flyer.jpg" download="Emma-and-Suabi-wedding-flyer.jpg">Save the flyer</a>
             </div>
           </div>
           <div class="tt-card">
@@ -73,7 +74,7 @@ const weekday = fmt({ weekday: 'long' })
 const day = fmt({ day: 'numeric' })
 const month = fmt({ month: 'long' })
 const year = fmt({ year: 'numeric' })
-const time = fmt({ hour: '2-digit', minute: '2-digit', hour12: false })
+const time = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', hour: 'numeric', minute: '2-digit' }).format(new Date(wedding.date))
 
 function ics() {
   const f = (x: Date) => x.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')
