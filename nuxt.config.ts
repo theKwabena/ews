@@ -2,6 +2,9 @@
 // Absolute URLs are required by link-preview crawlers. Override with SITE_URL if the domain changes.
 const SITE = (process.env.SITE_URL || 'https://ews.ab-tt.com').replace(/\/$/, '')
 const DESC = 'Saturday 9 January 2027, Christ The King Parish, Sandema. Our story, the road north and RSVP.'
+// /rsvp opens WhatsApp to the RSVP coordinator (number from shared/wedding.ts) with a general message
+import { wedding } from './shared/wedding'
+const rsvpLink = `https://wa.me/${wedding.rsvp.wa}?text=${encodeURIComponent(`Hello! I'd like to RSVP for ${wedding.couple[0]} & ${wedding.couple[1]}'s wedding on 9 January in Sandema.`)}`
 export default defineNuxtConfig({
   modules: ['nuxt-seo-utils'],
   // nuxt-site-config: the one place the canonical URL and site name live. Everything else resolves absolute URLs from it.
@@ -35,6 +38,8 @@ export default defineNuxtConfig({
   routeRules: {
     // header only on the page itself: the share image and robots.txt must stay plain for preview bots
     '/': { prerender: true, headers: { 'X-Robots-Tag': 'noindex, nofollow, noarchive' } },
+    // ews.ab-tt.com/rsvp -> straight into WhatsApp with the RSVP coordinator, a general message pre-filled
+    '/rsvp': { redirect: { to: rsvpLink, statusCode: 302 } }
   },
   css: ['~/assets/css/main.css', '~/assets/css/experience.css'],
   app: {
