@@ -1,33 +1,34 @@
 /**
  * ✦ YOUR PHOTOS AND VIDEOS ✦
- * Every section has a frame. Swap any `src` for your own file in /public/media (e.g. '/media/class.jpg').
- * For a video, set type: 'video', point src at an .mp4 (and optionally a poster image). Videos play muted and loop
- * while they're on screen. Keep the shape (`ratio`) close to your picture so nothing gets cropped badly.
+ * Every section has a frame. Files live in /public/media as web-sized copies of the originals in the
+ * Cloudflare R2 bucket "ever-store" (the originals are 2–33 MB; these are 100–350 KB so phones load fast).
+ * `pos` is the CSS object-position: which part of the photo stays in view when the frame crops it.
+ * For a video: type: 'video', src an H.264 .mp4 (not HEVC: most Android phones can't play it), plus a poster.
  */
-export type Media = { type: 'image' | 'video'; src: string; poster?: string; alt: string; caption?: string; ratio: string }
+export type Media = { type: 'image' | 'video'; src: string; poster?: string; alt: string; caption?: string; ratio: string; pos?: string }
 
-const ph = (seed: string, w: number, h: number) => `https://picsum.photos/seed/${seed}/${w}/${h}`
+const m = (file: string) => `/media/${file}`
 
 export const media = {
-  hero: { type: 'image', src: ph('es-hero', 900, 1200), alt: 'Emma and Suabi', ratio: '3 / 4' },
-  notes: { type: 'image', src: ph('es-class', 700, 820), alt: 'Us in class', caption: 'Year three · placeholder', ratio: '6 / 7' },
-  falling: { type: 'image', src: ph('es-falling', 600, 1100), alt: 'The early days', caption: 'placeholder', ratio: '9 / 16' },
-  apartHer: { type: 'image', src: ph('es-her', 700, 900), alt: 'Emma at graduation', caption: 'Her · 2022', ratio: '7 / 9' },
-  apartHim: { type: 'image', src: ph('es-him', 700, 900), alt: 'Suabi at graduation', caption: 'Him · 2022', ratio: '7 / 9' },
-  sameTown: { type: 'image', src: ph('es-town', 1200, 700), alt: 'The national service year', caption: 'The same town · placeholder', ratio: '16 / 9' },
+  hero: { type: 'image', src: m('brick-wall.jpg'), alt: 'Emma and Suabi by a brick wall', ratio: '3 / 4', pos: '50% 40%' },
+  notes: { type: 'image', src: m('campus-together.jpg'), alt: 'Emma and Suabi on campus', caption: 'Campus days', ratio: '6 / 7', pos: '50% 45%' },
+  falling: { type: 'image', src: m('mirror-selfie.jpg'), alt: 'A mirror selfie of the two of them', ratio: '9 / 16' },
+  apartHer: { type: 'image', src: m('emma-campus.jpg'), alt: 'Emma', caption: 'Her', ratio: '7 / 9', pos: '50% 30%' },
+  apartHim: { type: 'image', src: m('suabi-campus.jpg'), alt: 'Suabi', caption: 'Him', ratio: '7 / 9', pos: '50% 25%' },
+  sameTown: { type: 'image', src: m('white-shirts-bw.jpg'), alt: 'Emma and Suabi in white shirts', caption: 'Same town again', ratio: '16 / 9', pos: '50% 22%' },
   pulled: [
-    { type: 'image', src: ph('es-p1', 800, 600), alt: 'Placeholder moment', caption: 'placeholder', ratio: '4 / 3' },
-    { type: 'image', src: ph('es-p2', 800, 600), alt: 'Placeholder moment', caption: 'placeholder', ratio: '4 / 3' },
-    { type: 'image', src: ph('es-p3', 800, 600), alt: 'Placeholder moment', caption: 'placeholder', ratio: '4 / 3' }
+    { type: 'image', src: m('emma-floral.jpg'), alt: 'Emma in a floral shirt', ratio: '4 / 3', pos: '50% 28%' },
+    { type: 'image', src: m('tree-bw.jpg'), alt: 'The two of them in a field', ratio: '4 / 3', pos: '50% 55%' },
+    { type: 'image', src: m('brick-wall-2.jpg'), alt: 'Emma and Suabi at the wall', ratio: '4 / 3', pos: '50% 38%' }
   ],
-  forever: { type: 'image', src: ph('es-yes', 800, 1000), alt: 'The yes', caption: 'The yes · placeholder', ratio: '4 / 5' },
+  forever: { type: 'image', src: m('golden-arch.jpg'), alt: 'Emma and Suabi in golden light', caption: 'Forever, starting now', ratio: '4 / 5', pos: '44% 60%' },
   moments: [
-    { type: 'image', src: ph('lav1', 700, 900), alt: 'The library, again', caption: 'The library, again', ratio: '7 / 9' },
-    { type: 'image', src: ph('rose2', 900, 650), alt: 'Study date', caption: 'Study date no. 1', ratio: '9 / 6.5' },
-    { type: 'image', src: ph('dusk3', 700, 900), alt: 'Matching tired faces', caption: 'Matching tired faces', ratio: '7 / 9' },
-    { type: 'image', src: ph('orbit4', 900, 900), alt: 'Graduation day', caption: 'Graduation day', ratio: '1 / 1' },
-    { type: 'image', src: ph('north5', 700, 950), alt: 'Long distance', caption: 'Long walks, long distance', ratio: '7 / 9.5' },
-    { type: 'image', src: ph('ta6', 900, 650), alt: 'Back together', caption: 'Back together', ratio: '9 / 6.5' },
-    { type: 'image', src: ph('ring7', 700, 900), alt: 'Her master’s', caption: 'Her master’s', ratio: '7 / 9' }
+    { type: 'image', src: m('golden-arch.jpg'), alt: 'Golden hour', caption: 'Golden hour', ratio: '1 / 1' },
+    { type: 'image', src: m('campus-together.jpg'), alt: 'On campus', caption: 'On campus', ratio: '3 / 4' },
+    { type: 'image', src: m('tree-bw.jpg'), alt: 'Under the tree', caption: 'Under the tree', ratio: '1 / 1' },
+    { type: 'image', src: m('mirror-selfie.jpg'), alt: 'Mirror, mirror', caption: 'Mirror, mirror', ratio: '9 / 16' },
+    { type: 'image', src: m('white-shirts-bw.jpg'), alt: 'White shirts', caption: 'White shirts', ratio: '1 / 1' },
+    { type: 'image', src: m('emma-floral.jpg'), alt: 'Emma', caption: 'Her', ratio: '3 / 4' },
+    { type: 'image', src: m('brick-wall.jpg'), alt: 'The wall', caption: 'The wall', ratio: '3 / 4' }
   ]
 } satisfies Record<string, Media | Media[]>

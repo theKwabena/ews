@@ -5,9 +5,6 @@
       <span class="xnav-date mono">{{ date }}</span>
     </a>
     <span class="xnav-bar" aria-hidden="true"><b ref="bar" /></span>
-    <button v-if="sound.unlocked" type="button" class="xnav-snd" :class="{ off: !sound.on }" :aria-pressed="sound.on" :aria-label="sound.on ? 'Mute music' : 'Play music'" @click="toggleSound">
-      <span class="eq" aria-hidden="true"><i /><i /><i /></span><span class="mono">{{ sound.on ? 'Sound' : 'Muted' }}</span>
-    </button>
     <a href="#rsvp" class="xnav-rsvp mono" @click.prevent="go('#rsvp')">RSVP</a>
   </header>
 </template>
