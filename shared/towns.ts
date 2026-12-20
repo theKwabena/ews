@@ -27,7 +27,7 @@ export const towns: Town[] = [
     ]
   },
   {
-    id: 'kumasi', name: 'Kumasi', x: 98, y: 342, left: true, sub: 'Bus departs', tag: 'The Garden City, and our bus stop.',
+    id: 'kumasi', name: 'Kumasi', x: 98, y: 342, left: true, sub: 'OA bus, 9 pm nightly', tag: 'The Garden City, and our bus stop.',
     notes: [
       { k: 'See', t: 'Manhyia Palace Museum, home of the Asantehene and the story of the Asante kingdom.' },
       { k: 'Buy', t: 'Kejetia, one of the biggest open-air markets in West Africa. Go with a guide and a good pair of shoes.' },
@@ -70,6 +70,10 @@ export const towns: Town[] = [
       { k: 'See', t: 'The sacred crocodile pond at Paga, near the Burkina Faso border.' },
       { k: 'Know', t: 'It is the capital of the Upper East Region. Sandema is the next stretch of road.' }
     ]
+  },
+  {
+    id: 'navrongo', name: 'Navrongo', x: 152, y: 34, left: true, sub: 'Last bus stop', tag: 'Where the Kumasi bus ends; Sandema cars load here.',
+    notes: []
   },
   {
     id: 'sandema', name: 'Sandema', x: 132, y: 52, left: true, sub: 'The wedding', tag: 'The heart of Builsa land.',

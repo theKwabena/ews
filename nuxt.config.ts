@@ -37,10 +37,6 @@ export default defineNuxtConfig({
     '/': { prerender: true, headers: { 'X-Robots-Tag': 'noindex, nofollow, noarchive' } },
   },
   css: ['~/assets/css/main.css', '~/assets/css/experience.css'],
-  runtimeConfig: {
-    // set NUXT_ADMIN_KEY in .env to unlock /api/admin/rsvps?key=...
-    adminKey: ''
-  },
   app: {
     head: {
       htmlAttrs: { lang: 'en' },

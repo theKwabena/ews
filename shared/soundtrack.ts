@@ -13,8 +13,8 @@
  */
 export const soundtrack = {
   songs: [
-    { src: '/audio/placeholder-song-1.wav', start: 0, volume: 0.9, title: 'Song one (placeholder)' },
-    { src: '/audio/placeholder-song-2.wav', start: 0, volume: 0.9, title: 'Song two (placeholder)' }
+    { src: '/audio/song-1-sark.mp3', start: 0, volume: 0.85, title: 'Sark' },
+    { src: '/audio/song-2-johnny.mp3', start: 0, volume: 0.9, title: 'Johnny' }
   ],
   /** crossfade length in seconds */
   fade: 2.5

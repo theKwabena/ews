@@ -4,143 +4,45 @@
       <header class="sec-head">
         <p class="mono"><span>The register</span><i /></p>
         <h2 class="split">Will you <em>be there?</em></h2>
-        <p class="lead">This is the only part where we need you. Tell us where you're coming from and how you're getting here, so nobody is stranded and everybody has a seat or a ride buddy.</p>
+        <p class="lead">RSVP is a WhatsApp chat with one of us, a real person, so we can sort out anything with you directly: the bus, the trotro from Navrongo, a place to stay.</p>
       </header>
 
       <div ref="card" class="rsvp-card">
-        <!-- success: boarding pass -->
-        <template v-if="result">
-          <div class="pass" :class="{ wait: result.busStatus === 'waitlist' }">
-            <div class="main">
-              <span class="mono">Boarding pass · {{ wedding.hashtag }}</span>
-              <template v-if="form.attending">
-                <div class="route"><span>{{ originLabel }}</span><span class="ln" /><span>Sandema</span></div>
-                <div class="meta">
-                  <div><span class="mono">Guest</span><span>{{ form.name }}</span></div>
-                  <div><span class="mono">Party</span><span>{{ form.party }}</span></div>
-                  <div><span class="mono">Travel</span><span>{{ travelLabel }}</span></div>
-                  <div><span class="mono">Date</span><span>{{ shortDate }}</span></div>
-                </div>
-              </template>
-              <template v-else>
-                <div class="route"><span>We'll miss you</span></div>
-                <div class="meta"><div><span class="mono">Guest</span><span>{{ form.name }}</span></div></div>
-              </template>
+        <template v-if="!sent">
+          <h3>Two things, and you're done</h3>
+          <p class="sub">We'll open WhatsApp with a message that starts with your name and where you're travelling from. Add anything else you like before you send it.</p>
+
+          <div class="field"><label for="n">Your name</label><input id="n" v-model="name" type="text" autocomplete="name" placeholder="e.g. Ama Mensah" @keydown.enter.prevent="send(0)" /></div>
+
+          <div class="field"><span class="lbl">Travelling from</span>
+            <div class="opts">
+              <button v-for="o in origins" :key="o.id" type="button" class="opt" :class="{ on: from === o.id }" :aria-pressed="from === o.id" @click="from = o.id"><b>{{ o.t }}</b><small>{{ o.s }}</small></button>
             </div>
-            <div class="stub"><span class="mono">Ref</span><b>{{ result.ref }}</b><span class="mono">{{ result.busStatus === 'waitlist' ? 'Bus waitlist' : form.attending ? 'Confirmed' : 'Noted' }}</span></div>
           </div>
-          <p v-if="form.attending" class="note" style="margin-top:1.6rem">
-            <template v-if="result.busStatus === 'confirmed'">Your Kumasi bus seat{{ form.party > 1 ? 's are' : ' is' }} held. We'll WhatsApp you the pickup details.</template>
-            <template v-else-if="result.busStatus === 'waitlist'">The bus is full right now, so you're on the waitlist. We'll message you if seats free up, and help you find another way.</template>
-            <template v-else-if="form.transport === 'driving'">Thank you for driving! We'll pair you with guests who need a ride and message you the details.</template>
-            <template v-else-if="form.wantsPairing">We'll match you with a driver or travel buddy heading your way, and send you their details.</template>
-            <template v-else>We can't wait to see you there.</template>
-          </p>
-          <div class="actions">
-            <button class="btn" @click="reset">RSVP for someone else</button>
-            <a class="btn solid" :href="waLink" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <div v-if="from === 'other'" class="field"><label for="o">Which town or country?</label><input id="o" v-model="fromOther" type="text" placeholder="e.g. Tamale, or London" @keydown.enter.prevent="send(0)" /></div>
+
+          <div class="field"><span class="lbl">Can you make it?</span>
+            <div class="opts">
+              <button type="button" class="opt" :class="{ on: coming }" :aria-pressed="coming" @click="coming = true"><b>Joyfully accepts</b><small>I'll be there.</small></button>
+              <button type="button" class="opt" :class="{ on: !coming }" :aria-pressed="!coming" @click="coming = false"><b>Regretfully declines</b><small>Sending love from afar.</small></button>
+            </div>
+          </div>
+
+          <p v-if="error" class="err" role="alert">{{ error }}</p>
+          <div class="actions rsvp-wa">
+            <button type="button" class="btn solid" @click="send(0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" /></svg>RSVP on WhatsApp</button>
+            <span class="rsvp-or">or <a href="#" @click.prevent="send(1)">message {{ wedding.rsvpContacts[1].label }}</a></span>
           </div>
         </template>
 
-        <!-- network fallback -->
-        <template v-else-if="offline">
-          <h3>Almost there</h3>
-          <p class="sub">We couldn't reach the server, but your details are safe below. Send them to us on WhatsApp and we'll note you down.</p>
-          <div class="note" style="white-space:pre-wrap">{{ waText }}</div>
-          <div class="actions"><button class="btn" @click="offline = false">← Back</button><a class="btn solid" :href="waLink" target="_blank" rel="noopener">Send via WhatsApp</a></div>
-        </template>
-
-        <!-- the form -->
         <template v-else>
-          <div class="steps">
-            <span class="mono">Step {{ pos + 1 }} of {{ total }}</span>
-            <span class="bar"><b :style="{ transform: `scaleX(${(pos + 1) / total})` }" /></span>
+          <h3>{{ coming ? 'See you in Sandema' : "We'll miss you" }}</h3>
+          <p class="sub">WhatsApp should have opened with your message to {{ contact.label }}. Press send there and we'll take it from that chat. If it didn't open, message or call {{ contact.label }} directly.</p>
+          <div class="note rsvp-msg">{{ text }}</div>
+          <div class="actions">
+            <a class="btn solid" :href="link" target="_blank" rel="noopener">Open WhatsApp again</a>
+            <button type="button" class="btn" @click="sent = false">RSVP for someone else</button>
           </div>
-          <Transition name="slide" mode="out-in">
-            <div :key="step">
-              <!-- 1 -->
-              <div v-if="step === 'who'">
-                <h3>First, who are you?</h3>
-                <p class="sub">So we know whose name goes on the boarding pass.</p>
-                <div class="field"><label for="n">Full name</label><input id="n" v-model="form.name" type="text" autocomplete="name" placeholder="Your name" /></div>
-                <div class="two">
-                  <div class="field"><label for="p">Phone / WhatsApp</label><input id="p" v-model="form.phone" type="tel" autocomplete="tel" placeholder="+233 …" /></div>
-                  <div class="field"><label for="e">Email (optional)</label><input id="e" v-model="form.email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
-                </div>
-                <div class="field"><span class="lbl">Can you make it?</span>
-                  <div class="opts">
-                    <button type="button" class="opt" :class="{ on: form.attending }" @click="form.attending = true"><b>Joyfully accepts</b><small>I'll be there.</small></button>
-                    <button type="button" class="opt" :class="{ on: !form.attending }" @click="form.attending = false"><b>Regretfully declines</b><small>Sending love from afar.</small></button>
-                  </div>
-                </div>
-                <div v-if="form.attending" class="field"><span class="lbl">How many in your party (including you)?</span>
-                  <div class="stepper"><button type="button" aria-label="Fewer" @click="form.party = Math.max(1, form.party - 1)">−</button><b>{{ form.party }}</b><button type="button" aria-label="More" @click="form.party = Math.min(10, form.party + 1)">+</button></div>
-                </div>
-              </div>
-
-              <!-- 2 -->
-              <div v-else-if="step === 'from'">
-                <h3>Where are you coming from?</h3>
-                <p class="sub">Sandema is far north. This helps us plan the roads.</p>
-                <div class="opts">
-                  <button v-for="o in origins" :key="o.id" type="button" class="opt" :class="{ on: form.from === o.id }" @click="form.from = o.id"><b>{{ o.t }}</b><small>{{ o.s }}</small></button>
-                </div>
-                <div v-if="form.from === 'other'" class="field" style="margin-top:1.4rem"><label for="fo">Which town / country?</label><input id="fo" v-model="form.fromOther" type="text" placeholder="e.g. Tamale, Takoradi, London…" /></div>
-              </div>
-
-              <!-- 3 -->
-              <div v-else-if="step === 'ride'">
-                <h3>How are you getting there?</h3>
-                <p class="sub">Three ways to reach Sandema. Pick yours.</p>
-                <div class="opts one">
-                  <button type="button" class="opt" :class="{ on: form.transport === 'bus' }" @click="form.transport = 'bus'">
-                    <b>Join the Kumasi bus</b>
-                    <small v-if="form.from === 'accra'">Make your own way to Kumasi, then ride with us.</small>
-                    <small v-else>Limited seats. {{ seats.left }} of {{ seats.capacity }} left. {{ wedding.bus.fare }}.</small>
-                    <small v-if="busFull" class="warn">The bus is full for your party size. Choosing this puts you on the waitlist.</small>
-                  </button>
-                  <button type="button" class="opt" :class="{ on: form.transport === 'own' }" @click="form.transport = 'own'"><b>I'll cater my own fare</b><small>Public transport, a ride, or a flight to Tamale. I'll handle it.</small></button>
-                  <button type="button" class="opt" :class="{ on: form.transport === 'driving' }" @click="form.transport = 'driving'"><b>I'm driving</b><small>I have a car and can take others along.</small></button>
-                </div>
-
-                <div v-if="form.transport === 'driving'" style="margin-top:1.6rem">
-                  <div class="two">
-                    <div class="field"><span class="lbl">Free seats you can offer</span>
-                      <div class="stepper"><button type="button" aria-label="Fewer" @click="form.seatsOffered = Math.max(0, form.seatsOffered - 1)">−</button><b>{{ form.seatsOffered }}</b><button type="button" aria-label="More" @click="form.seatsOffered = Math.min(8, form.seatsOffered + 1)">+</button></div>
-                    </div>
-                    <div class="field"><label for="df">Leaving from</label><input id="df" v-model="form.departFrom" type="text" placeholder="Town you'll set off from" /></div>
-                  </div>
-                  <p class="note">Seats left over? We'll pair you with a guest who needs a ride and share your number with them.</p>
-                </div>
-                <div v-if="form.transport === 'own'" style="margin-top:1.6rem">
-                  <div class="field"><span class="lbl">Travelling alone?</span>
-                    <div class="opts">
-                      <button type="button" class="opt" :class="{ on: form.wantsPairing }" @click="form.wantsPairing = true"><b>Pair me up</b><small>Match me with a driver or travel buddy going my way.</small></button>
-                      <button type="button" class="opt" :class="{ on: !form.wantsPairing }" @click="form.wantsPairing = false"><b>I've got my crew</b><small>All sorted, thanks.</small></button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 4 -->
-              <div v-else>
-                <h3>{{ form.attending ? 'A little extra' : 'Leave us a note' }}</h3>
-                <p class="sub">Optional, but we love reading these.</p>
-                <div v-if="form.attending" class="two">
-                  <div class="field"><label for="di">Dietary needs</label><input id="di" v-model="form.diet" type="text" placeholder="Allergies, preferences…" /></div>
-                  <div class="field"><label for="so">A song that gets you dancing</label><input id="so" v-model="form.song" type="text" placeholder="Artist – Title" /></div>
-                </div>
-                <div class="field"><label for="m">Message to the couple</label><textarea id="m" v-model="form.message" placeholder="Advice, wishes, or your best embarrassing story…" /></div>
-              </div>
-
-              <p v-if="error" class="err" role="alert">{{ error }}</p>
-              <div class="actions">
-                <button v-if="pos > 0" type="button" class="btn" @click="back">← Back</button><span v-else />
-                <button v-if="step !== 'extra'" type="button" class="btn solid" @click="next">Continue →</button>
-                <button v-else type="button" class="btn solid" :disabled="sending" @click="submit">{{ sending ? 'Sending…' : 'Send my RSVP' }}</button>
-              </div>
-            </div>
-          </Transition>
         </template>
       </div>
 
@@ -152,103 +54,58 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * RSVP = a WhatsApp chat with a real person (the numbers on the flyer). We only ask for a name and
+ * where the guest is travelling from, and open WhatsApp with a message that starts with both,
+ * so whoever picks up can sort out the bus, the trotro and a room in the same chat. Nothing is stored.
+ */
 import { gsap } from 'gsap'
-import { wedding, type Origin } from '~~/shared/wedding'
+import { wedding } from '~~/shared/wedding'
 
-const { seats, refresh } = useSeats()
 const root = ref<HTMLElement>()
-const card = ref<HTMLElement>()
+const name = ref('')
+const from = ref<'' | 'accra' | 'kumasi' | 'local' | 'other'>('')
+const fromOther = ref('')
+const coming = ref(true)
+const error = ref('')
+const sent = ref(false)
+const which = ref(0)
 
-const form = reactive({
-  name: '', phone: '', email: '', attending: true, party: 1,
-  from: '' as Origin | '', fromOther: '',
-  transport: '' as '' | 'own' | 'bus' | 'driving',
-  seatsOffered: 2, departFrom: '', wantsPairing: true,
-  diet: '', message: '', song: ''
-})
 const origins = [
-  { id: 'accra', t: 'Accra', s: 'Greater Accra and surroundings' },
-  { id: 'kumasi', t: 'Kumasi', s: 'Ashanti and surroundings' },
+  { id: 'accra', t: 'Accra', s: 'OA has a direct bus to Sandema' },
+  { id: 'kumasi', t: 'Kumasi', s: 'OA night bus to Navrongo, then a Sandema car' },
   { id: 'local', t: 'Sandema / nearby', s: 'Upper East. You’re practically there.' },
   { id: 'other', t: 'Somewhere else', s: 'Another town or country' }
-]
+] as const
 const faq = [
-  { q: 'Can I bring kids or a plus one?', a: 'Use the party size on the RSVP to tell us who is coming with you. (Placeholder: edit to your actual policy.)' },
-  { q: 'Where can I stay in Sandema?', a: 'Accommodation suggestions will be shared with confirmed guests. (Placeholder.)' },
-  { q: 'What about gifts?', a: 'Your presence is the gift. If you insist, details will be shared closer to the day. (Placeholder.)' },
-  { q: 'The bus is full. Now what?', a: 'Join the waitlist when you RSVP, or tell us you can cater your own fare and ask to be paired with a driver. We’ll help you find a ride.' }
+  { q: 'How do I book the bus?', a: 'Call OA Travel & Tours, ideally a day before. From Kumasi the bus leaves at 9 pm every night; from Accra there is a direct bus to Sandema. The details are in "The road to Sandema" above, and we can help in the WhatsApp chat.' },
+  { q: 'Where can I stay in Sandema?', a: wedding.travel.stay },
+  { q: 'Can I come a day early?', a: wedding.travel.holiday },
+  { q: 'Can I bring someone?', a: 'Tell us in the chat who is coming with you.' }
 ]
 
-const steps = computed(() => (!form.attending ? ['who', 'extra'] : form.from === 'local' ? ['who', 'from', 'extra'] : ['who', 'from', 'ride', 'extra']))
-const total = computed(() => steps.value.length)
-const pos = ref(0)
-const step = computed(() => steps.value[Math.min(pos.value, steps.value.length - 1)])
-const error = ref('')
-const sending = ref(false)
-const offline = ref(false)
-const result = ref<{ ref: string; busStatus: string | null } | null>(null)
-const busFull = computed(() => form.transport !== 'bus' ? seats.value.left < form.party && form.from !== 'accra' : seats.value.left < form.party)
+const place = computed(() => from.value === 'other' ? fromOther.value.trim() : ({ accra: 'Accra', kumasi: 'Kumasi', local: 'Sandema / nearby', '': '' }[from.value]))
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(wedding.date))
+const couple = `${wedding.couple[0]} & ${wedding.couple[1]}`
+// plain ASCII so it survives every phone's WhatsApp
+const text = computed(() => coming.value
+  ? `Hello! I'm ${name.value.trim()}, travelling from ${place.value}. RSVP: I'll be at ${couple}'s wedding on ${day} in Sandema.`
+  : `Hello! I'm ${name.value.trim()}, from ${place.value}. RSVP: sadly I can't make ${couple}'s wedding on ${day}, but I'm sending love.`)
+const contact = computed(() => wedding.rsvpContacts[which.value])
+const link = computed(() => `https://wa.me/${contact.value.wa}?text=${encodeURIComponent(text.value)}`)
 
-function validate() {
+function send(i: number) {
   error.value = ''
-  if (step.value === 'who') {
-    if (form.name.trim().length < 2) return (error.value = 'Please tell us your name.'), false
-    if (form.phone.replace(/\D/g, '').length < 7) return (error.value = 'We need a phone / WhatsApp number to reach you.'), false
-  }
-  if (step.value === 'from') {
-    if (!form.from) return (error.value = 'Pick where you’re coming from.'), false
-    if (form.from === 'other' && !form.fromOther.trim()) return (error.value = 'Which town or country?'), false
-  }
-  if (step.value === 'ride' && !form.transport) return (error.value = 'Choose how you’ll get there.'), false
-  return true
+  if (name.value.trim().length < 2) return (error.value = 'Please tell us your name.')
+  if (!from.value) return (error.value = 'Where are you travelling from?')
+  if (from.value === 'other' && !fromOther.value.trim()) return (error.value = 'Which town or country are you travelling from?')
+  which.value = i
+  window.open(link.value, '_blank', 'noopener')
+  sent.value = true
 }
-const next = () => validate() && pos.value++
-const back = () => { error.value = ''; pos.value-- }
-
-const originLabel = computed(() => ({ accra: 'Accra', kumasi: 'Kumasi', local: 'Nearby', other: form.fromOther || 'Elsewhere' }[form.from as string] || 'Home'))
-const travelLabel = computed(() => form.from === 'local' ? 'Local' : ({ bus: 'Kumasi bus', own: 'Own fare', driving: `Driving · ${form.seatsOffered} free`, '': '—' }[form.transport]))
-const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(wedding.date))
-
-const payload = () => ({ ...form, transport: form.attending && form.from !== 'local' ? form.transport || 'none' : 'none' })
-const waText = computed(() => [
-  `${form.attending ? 'RSVP: YES' : 'RSVP: regrets'} for ${wedding.couple[0]} & ${wedding.couple[1]}'s wedding`,
-  `Name: ${form.name}`, `Phone: ${form.phone}`,
-  form.attending && `Party: ${form.party}`,
-  form.attending && `From: ${originLabel.value}`,
-  form.attending && form.from !== 'local' && `Travel: ${travelLabel.value}`,
-  form.transport === 'driving' && `Leaving from: ${form.departFrom || '—'}`,
-  form.wantsPairing && form.transport === 'own' && 'Please pair me with a driver/travel buddy',
-  form.diet && `Diet: ${form.diet}`, form.message && `Message: ${form.message}`
-].filter(Boolean).join('\n'))
-const waLink = computed(() => `https://wa.me/${wedding.whatsapp}?text=${encodeURIComponent(result.value ? `Hi! I just RSVP'd (ref ${result.value.ref})` : waText.value)}`)
-
-async function submit() {
-  if (!validate()) return
-  sending.value = true
-  error.value = ''
-  try {
-    const r = await $fetch<{ ref: string; busStatus: string | null }>('/api/rsvp', { method: 'POST', body: payload() })
-    result.value = r
-    refresh()
-    nextTick(() => gsap.from('.pass', { rotateX: -70, y: -40, opacity: 0, transformPerspective: 900, duration: 1.1, ease: 'back.out(1.4)' }))
-  } catch (e: any) {
-    if (e?.statusCode === 400 || e?.status === 400) error.value = e.statusMessage || e.data?.statusMessage || 'Please check your details.'
-    else offline.value = true
-  } finally {
-    sending.value = false
-  }
-}
-function reset() {
-  Object.assign(form, { name: '', phone: '', email: '', attending: true, party: 1, from: '', fromOther: '', transport: '', seatsOffered: 2, departFrom: '', wantsPairing: true, diet: '', message: '', song: '' })
-  pos.value = 0
-  result.value = null
-}
-
-watch(() => form.from, (v) => { if (v === 'local') form.transport = '' })
 
 let ctx: gsap.Context
 onMounted(() => {
-  refresh()
   ctx = gsap.context(() => {
     revealLines(root.value!.querySelector('h2')!)
     rise('.rsvp-card', '.rsvp-card', 'top 88%')

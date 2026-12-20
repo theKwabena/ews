@@ -25,3 +25,6 @@ logs
 
 # Browser MCP screenshots/snapshots
 .playwright-mcp
+
+# original song masters (the site plays the MP3s in public/audio)
+public/media/*.wav

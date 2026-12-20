@@ -342,8 +342,9 @@ main, footer { position: relative; z-index: 2; }
 }
 
 /* ── 08 road ── */
-.xroad-stage { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 4vw; padding: 4rem 6vw 0; }
-.xroad-map svg { width: 100%; max-height: 82svh; overflow: visible; }
+.xroad-stage { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; gap: 4vw; padding: 7rem 6vw 6rem; height: auto; min-height: 100svh; overflow: visible; }
+.xroad-map { position: sticky; top: 10svh; }
+.xroad-map svg { width: 100%; max-height: 80svh; overflow: visible; }
 .xroad-map .rt-bg { fill: none; stroke: var(--rule); stroke-width: 2; stroke-dasharray: 3 5; }
 .xroad-map .rt { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
 .xroad-map .town circle { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
@@ -352,9 +353,17 @@ main, footer { position: relative; z-index: 2; }
 .xroad-map .bus rect { fill: var(--accent); }
 .xroad-map .bus rect.w { fill: var(--bg); }
 .xroad-copy .lead { font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
-.xroad-bus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.8rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
-.xroad-bus .mono { display: block; color: var(--fg2); font-size: 0.6rem; margin-bottom: 0.3rem; }
-.xroad-bus b { font-weight: 500; font-size: 1.05rem; line-height: 1.25; display: block; }
+.xroad-routes { display: grid; gap: 1.1rem; margin-top: 1.8rem; }
+.xroad-route { border: 1px solid var(--rule); border-radius: 14px; padding: 1.1rem 1.3rem 1.2rem; background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.xroad-route h3 { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; line-height: 1.1; margin-bottom: 0.6rem; }
+.xroad-route h3 .mono { font-size: 0.6rem; color: var(--accent); margin-right: 0.35rem; vertical-align: 0.35em; }
+.xroad-route ol { list-style: none; counter-reset: s; display: grid; gap: 0.55rem; }
+.xroad-route li { counter-increment: s; position: relative; padding-left: 2rem; font-size: 1.04rem; line-height: 1.4; }
+.xroad-route li::before { content: counter(s); position: absolute; left: 0; top: 0.1rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--mono); font-size: 0.62rem; color: var(--bg); background: var(--accent); }
+.xroad-tips { list-style: none; display: grid; gap: 0.8rem; margin-top: 1.6rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+.xroad-tips li { display: grid; grid-template-columns: 5.4rem 1fr; gap: 0.8rem; font-size: 1.02rem; line-height: 1.4; }
+.xroad-tips b { color: var(--accent); font-size: 0.6rem; font-weight: 500; padding-top: 0.3rem; }
 .xroad-pack { margin-top: 1.8rem; }
 .xroad-pack > .mono { color: var(--fg2); margin-bottom: 0.6rem; }
 .xroad-pack ul { list-style: none; display: grid; gap: 0.55rem; }
@@ -366,7 +375,8 @@ main, footer { position: relative; z-index: 2; }
 @media (max-width: 820px) {
   .xroad-stage { grid-template-columns: 1fr; height: auto; min-height: 100svh; padding: 5rem 6vw 4rem; gap: 1rem; }
   .xroad-map svg { max-height: 46svh; }
-  .xroad-bus { grid-template-columns: 1fr 1fr; }
+  .xroad-map { position: relative; top: 0; }
+  .xroad-tips li { grid-template-columns: 1fr; gap: 0.15rem; }
   .xroad-copy h2 { font-size: 2rem; }
 }
 
@@ -483,3 +493,10 @@ main, footer { position: relative; z-index: 2; }
 @keyframes fr-shimmer { from { background-position: 125% 0; } to { background-position: -125% 0; } }
 @keyframes fr-dots { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
 @media (prefers-reduced-motion: reduce) { .fr-media::before, .fr-media::after { animation: none; } }
+
+/* ── RSVP via WhatsApp ── */
+.rsvp-wa { align-items: center; flex-wrap: wrap; gap: 0.9rem 1.2rem; }
+.rsvp-wa .btn svg { width: 18px; height: 18px; fill: currentColor; margin-right: 0.5rem; vertical-align: -3px; }
+.rsvp-or { color: var(--fg2); font-size: 1rem; }
+.rsvp-or a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.rsvp-msg { white-space: pre-wrap; font-style: italic; }

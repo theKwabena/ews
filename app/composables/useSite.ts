@@ -8,19 +8,6 @@ export const useEntered = () => useState('entered', () => false)
 /** live handles that must not go through Nuxt state */
 export const site: { smoother: any } = { smoother: null }
 
-export function useSeats() {
-  const seats = useState('seats', () => ({ capacity: wedding.bus.capacity, taken: 0, left: wedding.bus.capacity, loaded: false }))
-  const refresh = async () => {
-    try {
-      const s = await $fetch<{ capacity: number; taken: number; left: number }>('/api/seats')
-      seats.value = { ...s, loaded: true }
-    } catch {
-      /* static hosting / offline: keep placeholder numbers */
-    }
-  }
-  return { seats, refresh }
-}
-
 export type SceneEnv = { desktop: boolean; reduce: boolean }
 
 /**
