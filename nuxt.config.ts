@@ -46,7 +46,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#f3edf9' }
+        { name: 'theme-color', content: '#1d1030' }
       ],
       link: [
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },

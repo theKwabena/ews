@@ -9,14 +9,11 @@
 
         <h1 class="xh-names" :aria-label="`${wedding.couple[0]} and ${wedding.couple[1]}`">
           <span ref="n1" class="xh-n n1">{{ wedding.couple[0] }}</span>
-          <span ref="amp" class="xh-amp"><i /><em>&amp;</em><i /></span>
+          <span ref="amp" class="xh-amp"><em>&amp;</em></span>
           <span ref="n2" class="xh-n n2">{{ wedding.couple[1] }}</span>
           <i ref="nib" class="xh-nib" aria-hidden="true" />
         </h1>
 
-        <svg class="xh-thread" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
-          <path ref="thread" d="M4 34 C 90 10, 170 54, 250 32 S 330 6, 300 26 S 296 50, 318 40 S 420 14, 596 30" />
-        </svg>
 
         <div class="xh-when hh" role="text" :aria-label="`${weekday}, ${dayMonthYear}, ${time}`">
           <span class="xh-rule" aria-hidden="true"><i /><i /><i /></span>
@@ -40,8 +37,7 @@
 <script setup lang="ts">
 /**
  * The opening: the printed flyer, come alive. Paper flowers from the flyer bloom into the corners,
- * the families' line fades up, the names are written in by a glowing pen, a purple thread ties
- * itself under them, and the date settles into the flyer's ornament row. Scrolling away, the
+ * the families' line fades up, the names are written in by a glowing pen, and the date settles into the flyer's ornament row. Scrolling away, the
  * flowers drift off the page and the sheet lifts.
  */
 import { gsap } from 'gsap'
@@ -55,7 +51,6 @@ const n1 = ref<HTMLElement>()
 const n2 = ref<HTMLElement>()
 const amp = ref<HTMLElement>()
 const nib = ref<HTMLElement>()
-const thread = ref<SVGPathElement>()
 
 const target = new Date(wedding.date).getTime()
 const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o }).format(target)
@@ -85,8 +80,6 @@ onBeforeUnmount(() => clearInterval(timer))
 useScene(root, ({ desktop, reduce }) => {
   if (reduce) return
   const q = gsap.utils.selector(root.value!)
-  const len = thread.value!.getTotalLength()
-  gsap.set(thread.value!, { strokeDasharray: len, strokeDashoffset: len })
 
   // the pen: a glowing nib rides along the leading edge of each name as it is written
   const write = (el: HTMLElement, dur: number) => {
@@ -110,10 +103,8 @@ useScene(root, ({ desktop, reduce }) => {
     .from(q('.xh-fam'), { opacity: 0, y: 16, duration: 1, ease: 'power3.out' }, 0.4)
     .add(write(n1.value!, 1.25), 0.8)
     .from(amp.value!.querySelector('em'), { opacity: 0, scale: 0.4, rotate: -30, duration: 0.7, ease: 'back.out(2.2)' }, 1.95)
-    .from(amp.value!.querySelectorAll('i'), { scaleX: 0, duration: 0.8, ease: 'power2.out' }, 1.95)
     .add(write(n2.value!, 1.25), 2.15)
     .to(nib.value!, { opacity: 0, scale: 2.4, duration: 0.5 }, 3.4)
-    .to(thread.value!, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 3.0)
     .from(q('.xh-when > :not(.xh-rule)'), { opacity: 0, y: 14, duration: 0.8, ease: 'power3.out', stagger: 0.07 }, 3.3)
     .from(q('.xh-venue, .xh-count, .xh-tag'), { opacity: 0, y: 14, duration: 0.8, ease: 'power3.out', stagger: 0.12 }, 3.6)
     .from(q('.xh-rule'), { scaleX: 0, duration: 1.2, ease: 'power2.out' }, 3.3)

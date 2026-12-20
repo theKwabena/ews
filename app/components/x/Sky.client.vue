@@ -187,6 +187,20 @@ onMounted(() => {
     root.style.setProperty('--night', String(flip))
   }
 
+  /* the phone's browser bar follows the sky: dark while the notebook intro is up, then each section's colour */
+  const entered = useEntered()
+  const bar = document.querySelector('meta[name="theme-color"]') || document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color' }))
+  const hex = (c: number[]) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('')
+  let lastBar = ''
+  const setBar = (m: Mood) => {
+    // a tinted mix of the sky's colours rather than its palest tone, so the bar reads as colour, not white
+    const c = entered.value ? hex(m.a.map((v, i) => v * 0.4 + m.b[i] * 0.3 + m.c[i] * 0.3)) : '#1d1030'
+    if (c === lastBar) return
+    lastBar = c
+    bar.setAttribute('content', c)
+    root.style.backgroundColor = c // newer iOS Safari tints its bars from the page background
+  }
+
   const resize = () => {
     const W = innerWidth, H = innerHeight
     renderer.setSize(W, H, false)
@@ -217,6 +231,7 @@ onMounted(() => {
     lift += vel * 0.004
     const m = sample(y + innerHeight * 0.5)
     setTheme(m)
+    setBar(m)
     bgMat.uniforms.uA.value.copy(v3(m.a)); bgMat.uniforms.uB.value.copy(v3(m.b)); bgMat.uniforms.uC.value.copy(v3(m.c))
     bgMat.uniforms.uNight.value = m.night
     bgMat.uniforms.uTime.value = time
