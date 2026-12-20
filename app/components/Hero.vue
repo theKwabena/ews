@@ -7,7 +7,6 @@
         <span class="line amp"><span><i>&amp;</i>{{ wedding.couple[1] }}</span></span>
       </h1>
       <p class="tag hh">We took the long way round.</p>
-      <a class="btn watch hh" href="/experience"><span class="play" aria-hidden="true" />Watch our story <small>3 min · headphones</small></a>
       <dl class="facts hh">
         <div><dt>When</dt><dd>{{ dateLabel }}</dd></div>
         <div><dt>Where</dt><dd>{{ wedding.venue.town }}, Upper East</dd></div>
