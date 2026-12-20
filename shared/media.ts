@@ -12,7 +12,7 @@ const m = (file: string) => `/media/${file}`
 export const media = {
   hero: { type: 'image', src: m('brick-wall.jpg'), alt: 'Emma and Suabi by a brick wall', ratio: '3 / 4', pos: '50% 40%' },
   notes: { type: 'image', src: m('campus-together.jpg'), alt: 'Emma and Suabi on campus', caption: 'Campus days', ratio: '6 / 7', pos: '50% 45%' },
-  falling: { type: 'image', src: m('mirror-selfie.jpg'), alt: 'A mirror selfie of the two of them', ratio: '9 / 16' },
+  falling: { type: 'video', src: m('selfie.mp4'), poster: m('selfie-poster.jpg'), alt: 'A video selfie of the two of them', ratio: '9 / 16' },
   apartHer: { type: 'image', src: m('emma-campus.jpg'), alt: 'Emma', caption: 'Her', ratio: '7 / 9', pos: '50% 30%' },
   apartHim: { type: 'image', src: m('suabi-campus.jpg'), alt: 'Suabi', caption: 'Him', ratio: '7 / 9', pos: '50% 25%' },
   sameTown: { type: 'image', src: m('white-shirts-bw.jpg'), alt: 'Emma and Suabi in white shirts', caption: 'Same town again', ratio: '16 / 9', pos: '50% 22%' },
