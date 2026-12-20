@@ -9,7 +9,8 @@
 
         <h1 class="xh-names" :aria-label="`${wedding.couple[0]} and ${wedding.couple[1]}`">
           <span ref="n1" class="xh-n n1">{{ wedding.couple[0] }}</span>
-          <span class="xh-l2"><span ref="amp" class="xh-amp">&amp;</span><span ref="n2" class="xh-n n2">{{ wedding.couple[1] }}</span></span>
+          <span ref="amp" class="xh-amp"><i /><em>&amp;</em><i /></span>
+          <span ref="n2" class="xh-n n2">{{ wedding.couple[1] }}</span>
           <i ref="nib" class="xh-nib" aria-hidden="true" />
         </h1>
 
@@ -28,9 +29,10 @@
         <p class="xh-venue hh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z" /><circle cx="12" cy="10" r="2.6" /></svg>{{ wedding.venue.name }}, {{ wedding.venue.town }}</p>
 
         <p class="xh-count mono hh" aria-live="off"><b>{{ units[0] }}</b> days <b>{{ units[1] }}</b> hrs <b>{{ units[2] }}</b> min <b>{{ units[3] }}</b> sec to go</p>
+
+        <p class="xh-tag hh"><em>Here’s how it happened.</em><i aria-hidden="true" /></p>
       </div>
 
-      <p class="xh-tag hh"><em>Here’s how it happened.</em><i aria-hidden="true" /></p>
     </div>
   </section>
 </template>
@@ -92,11 +94,11 @@ useScene(root, ({ desktop, reduce }) => {
     const box = () => {
       const h = el.closest('.xh-names')!.getBoundingClientRect()
       const r = el.getBoundingClientRect()
-      return { x0: r.left - h.left, x1: r.right - h.left, y: r.top - h.top + r.height * 0.62 }
+      return { x0: r.left - h.left, x1: r.right - h.left, y: r.top - h.top + r.height * 0.55 }
     }
     const b = box()
     t.set(nib.value!, { x: b.x0, y: b.y, opacity: 1 })
-      .fromTo(el, { clipPath: 'inset(-20% 100% -30% -5%)' }, { clipPath: 'inset(-20% -5% -30% -5%)', duration: dur, ease: 'power1.inOut' }, 0)
+      .fromTo(el, { clipPath: 'inset(-60% 100% -60% -12%)' }, { clipPath: 'inset(-60% -12% -60% -12%)', duration: dur, ease: 'power1.inOut', clearProps: 'clipPath' }, 0)
       .to(nib.value!, { x: b.x1, duration: dur, ease: 'power1.inOut' }, 0)
       .to(nib.value!, { y: `+=${desktop ? 18 : 10}`, duration: dur / 6, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 0)
     return t
@@ -107,7 +109,8 @@ useScene(root, ({ desktop, reduce }) => {
     .from(fBL.value!, { opacity: 0, scale: 0.7, rotate: 12, xPercent: -18, yPercent: 12, filter: 'blur(14px)', duration: 2.2, ease: 'expo.out' }, 0.15)
     .from(q('.xh-fam'), { opacity: 0, y: 16, duration: 1, ease: 'power3.out' }, 0.4)
     .add(write(n1.value!, 1.25), 0.8)
-    .from(amp.value!, { opacity: 0, scale: 0.4, rotate: -30, duration: 0.7, ease: 'back.out(2.2)' }, 1.95)
+    .from(amp.value!.querySelector('em'), { opacity: 0, scale: 0.4, rotate: -30, duration: 0.7, ease: 'back.out(2.2)' }, 1.95)
+    .from(amp.value!.querySelectorAll('i'), { scaleX: 0, duration: 0.8, ease: 'power2.out' }, 1.95)
     .add(write(n2.value!, 1.25), 2.15)
     .to(nib.value!, { opacity: 0, scale: 2.4, duration: 0.5 }, 3.4)
     .to(thread.value!, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 3.0)
