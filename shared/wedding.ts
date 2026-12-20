@@ -19,12 +19,9 @@ export const wedding = {
     region: 'Upper East Region, Ghana',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Christ+The+King+Parish,+Sandema,+Ghana'
   },
-  // RSVP is a WhatsApp chat with a real person (the numbers on the printed flyer).
-  // The first is the main one; the message opens with the guest's name and where they're travelling from.
-  rsvpContacts: [
-    { wa: '233544715161', label: '054 471 5161' },
-    { wa: '233206278706', label: '020 627 8706' }
-  ],
+  // RSVP is a WhatsApp chat with the RSVP coordinator (the number on the printed flyer).
+  // The message is pre-filled with the guest's name and where they're travelling from.
+  rsvp: { wa: '233544715161', label: '054 471 5161' },
   // How to get there, as advised by the couple.
   travel: {
     operator: 'OA Travel & Tours',
@@ -47,7 +44,7 @@ export const wedding = {
       }
     ],
     road: 'The road from Kumasi to Navrongo is very good, no potholes: you basically sleep, wake up, and you are there. There are a lot of police checkpoints, usually 2 to 3 minutes each, mostly ID checks, so keep your ID handy.',
-    stay: 'Sandema has affordable rest houses and guest houses. Ask us when you message and we will point you to one.'
+    stay: 'Sandema has affordable rest houses and guest houses. Ask our RSVP coordinator on WhatsApp and they will point you to one.'
   },
   dressCode: 'Traditional or formal, both are welcome. Wear our colours if you like: purple, lavender and baby pink.',
   schedule: [
