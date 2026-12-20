@@ -15,7 +15,8 @@ export default defineNuxtConfig({
   ssr: true,
   routeRules: {
     // header only on the page itself: the share image and robots.txt must stay plain for preview bots
-    '/': { prerender: true, headers: { 'X-Robots-Tag': 'noindex, nofollow, noarchive' } }
+    '/': { prerender: true, headers: { 'X-Robots-Tag': 'noindex, nofollow, noarchive' } },
+    '/experience': { prerender: true, headers: { 'X-Robots-Tag': 'noindex, nofollow, noarchive' } }
   },
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
