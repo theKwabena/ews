@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!done" ref="root" class="intro" :class="{ waiting }" @pointerdown="open">
+  <div v-if="!done" ref="root" class="intro" :class="{ waiting }" @click="open">
     <div ref="stage" class="in-stage" aria-hidden="true">
       <div ref="book" class="book">
         <div class="bk-page">

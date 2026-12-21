@@ -51,8 +51,25 @@ function startChan(c: Chan) {
     if (c.el.readyState >= 1) seek()
     else c.el.addEventListener('loadedmetadata', seek, { once: true })
   }
-  c.el.play().catch(() => {})
+  c.el.play().catch(() => retryOnGesture())
   ramp(c, c.vol)
+}
+
+/* phones only allow sound from a finished tap; if play() was refused, try again on the next one */
+let retrying = false
+const GESTURES = ['click', 'touchend', 'keydown'] as const
+function retryOnGesture() {
+  if (retrying) return
+  retrying = true
+  const go = () => {
+    GESTURES.forEach((e) => removeEventListener(e, go, true))
+    retrying = false
+    if (!sound.on || !ctx) return
+    ctx.resume().catch(() => {})
+    const c = chans[sound.current]
+    if (c) c.el.play().then(() => ramp(c, c.vol)).catch(() => retryOnGesture())
+  }
+  GESTURES.forEach((e) => addEventListener(e, go, { capture: true, passive: true }))
 }
 function stopChan(c: Chan, secs = soundtrack.fade) {
   ramp(c, 0, secs)
@@ -64,6 +81,8 @@ function stopChan(c: Chan, secs = soundtrack.fade) {
 export function unlockSound() {
   prepareSound()
   if (!ctx || sound.unlocked) return
+  // iOS: play through the silent switch like a music app would (Safari 17+)
+  try { const as = (navigator as any).audioSession; if (as) as.type = 'playback' } catch {}
   ctx.resume().catch(() => {})
   sound.unlocked = true
   if (sound.on) startChan(chans[sound.current])
